@@ -3,7 +3,9 @@ import matplotlib.pyplot as plt
 from scipy.stats import shapiro
 from pathlib import Path
 
+
 # НАЛАШТУВАННЯ
+
 T = 1.0
 DT = 0.01
 K = 200
@@ -46,7 +48,9 @@ rng = np.random.default_rng(SEED)
 t_grid = np.arange(0.0, T + DT, DT)
 
 
+
 # ДОПОМІЖНІ ФУНКЦІЇ
+
 def print_header(title: str) -> None:
     print("\n" + "=" * 100)
     print(title)
@@ -100,7 +104,9 @@ def generate_sigma0() -> float:
     raise ValueError("Unknown SIGMA0_MODE")
 
 
+
 # ЗОБРАЖЕННЯ ВІНЕРІВСЬКОГО ПРОЦЕСУ ЗІ СЕМІНАРСЬКОГО
+
 def prepare_w1_basis(M: int, t: np.ndarray) -> np.ndarray:
     """
     W1(M,t) = sqrt(2) * sum_{k=1}^M eta_k * sin((k-1/2)pi t) / (pi(k-1/2))
@@ -166,8 +172,10 @@ def simulate_wiener_path(rep: str, M: int, t: np.ndarray) -> tuple[np.ndarray, n
     raise ValueError(f"Unknown representation: {rep}")
 
 
+
 # МОДЕЛЬ БЛЕКА–ШОУЛЗА ЗІ СЕМІНАРСЬКОГО
 # dS(t) = mu*S(t)*dt + sqrt(sigma)*S(t)*dW(t)
+
 def simulate_black_scholes_path(
     W: np.ndarray,
     S0: float,
@@ -264,9 +272,11 @@ def run_black_scholes_experiment(rep: str, M: int, K: int, mu: float = 0.1, sigm
     save_figure(BS_DIR, f"{rep}_M{M}_terminal_hist.png")
 
 
+
 # МОДЕЛЬ ХЕСТОНА ЗІ СЕМІНАРСЬКОГО
 # S(t+dt) = S(t) + mu*S(t)dt + sqrt(sigma(t))*S(t)*(W1(t+dt)-W1(t))
 # sigma(t+dt) = sigma(t) + k(theta-sigma(t))dt + eps*sqrt(sigma(t))*(W2(t+dt)-W2(t))
+
 def simulate_heston_path(
     W1: np.ndarray,
     W2: np.ndarray,
@@ -421,7 +431,9 @@ def run_heston_experiment(rep: str, M: int, K: int, params: dict, rho: float = 0
     save_figure(HESTON_DIR, f"{suffix}_combined.png")
 
 
+
 # ЗАПУСК УСЬОГО СЕМІНАРУ 3
+
 def task1_black_scholes():
     print_header("СЕМІНАР 3 — ЗАВДАННЯ 1: ЦІНА АКЦІЙ НА ОСНОВІ МОДЕЛІ БЛЕКА–ШОУЛЗА")
     for rep in BS_REPRESENTATIONS:
@@ -440,3 +452,4 @@ if __name__ == "__main__":
     task1_black_scholes()
     task2_heston()
     print("\nГотово. Графіки збережено в папку:", OUTPUT_DIR.resolve())
+    
